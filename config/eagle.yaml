@@ -1,0 +1,29 @@
+# EAGLE Speculative Decoding Configuration
+# Uses a learned draft head trained on the target model's hidden states.
+# Provides the highest acceptance rates but requires a compatible EAGLE checkpoint.
+
+method: eagle
+
+# Target model (HuggingFace model ID or local path)
+model: meta-llama/Llama-3.1-8B-Instruct
+
+# EAGLE checkpoint (must match target model architecture)
+eagle_model: yuhuili/EAGLE-LLaMA3.1-Instruct-8B
+
+# Number of tokens to speculate per draft step (typically 2-5)
+num_speculative_tokens: 3
+
+# Generation parameters
+sampling:
+  temperature: 0.0
+  max_tokens: 256
+  top_p: 1.0
+
+# Engine parameters
+engine:
+  tensor_parallel_size: 1
+  gpu_memory_utilization: 0.9
+  max_model_len: 16384
+  enforce_eager: false
+  trust_remote_code: true
+  enable_chunked_prefill: false

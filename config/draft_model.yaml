@@ -1,0 +1,29 @@
+# Draft Model Speculative Decoding Configuration
+# Uses a smaller model from the same family as the proposer.
+# Most flexible approach but requires loading a second model.
+
+method: draft_model
+
+# Target model (HuggingFace model ID or local path)
+model: meta-llama/Llama-3.1-8B-Instruct
+
+# Draft model (smaller model from same family, shares tokenizer)
+draft_model: meta-llama/Llama-3.2-1B-Instruct
+
+# Number of tokens to speculate per draft step
+num_speculative_tokens: 3
+
+# Generation parameters
+sampling:
+  temperature: 0.0
+  max_tokens: 256
+  top_p: 1.0
+
+# Engine parameters
+engine:
+  tensor_parallel_size: 1
+  gpu_memory_utilization: 0.9
+  max_model_len: 16384
+  enforce_eager: false
+  trust_remote_code: true
+  enable_chunked_prefill: false

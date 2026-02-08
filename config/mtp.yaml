@@ -1,0 +1,26 @@
+# MTP (Multi-Token Prediction) Speculative Decoding Configuration
+# Uses the model's own multi-token prediction heads.
+# Requires a model trained with MTP support (e.g., DeepSeek-V3).
+
+method: mtp
+
+# Target model (must natively support MTP heads)
+model: deepseek-ai/DeepSeek-V3
+
+# Number of tokens to speculate per draft step
+num_speculative_tokens: 1
+
+# Generation parameters
+sampling:
+  temperature: 0.0
+  max_tokens: 256
+  top_p: 1.0
+
+# Engine parameters
+engine:
+  tensor_parallel_size: 4
+  gpu_memory_utilization: 0.9
+  max_model_len: 16384
+  enforce_eager: false
+  trust_remote_code: true
+  enable_chunked_prefill: false

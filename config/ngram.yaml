@@ -1,0 +1,31 @@
+# N-gram Speculative Decoding Configuration
+# Uses prompt lookup heuristic that reuses n-grams from the input prompt.
+# Zero additional memory overhead, no extra model needed.
+# Works well for repetitive text or prompts with patterns.
+
+method: ngram
+
+# Target model (HuggingFace model ID or local path)
+model: meta-llama/Llama-3.1-8B-Instruct
+
+# Number of tokens to speculate per draft step
+num_speculative_tokens: 3
+
+# N-gram lookup parameters
+prompt_lookup_max: 5
+prompt_lookup_min: 2
+
+# Generation parameters
+sampling:
+  temperature: 0.0
+  max_tokens: 256
+  top_p: 1.0
+
+# Engine parameters
+engine:
+  tensor_parallel_size: 1
+  gpu_memory_utilization: 0.9
+  max_model_len: 16384
+  enforce_eager: false
+  trust_remote_code: true
+  enable_chunked_prefill: false

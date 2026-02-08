@@ -1,0 +1,5 @@
+vllm>=0.8.0
+torch>=2.4.0
+transformers>=4.45.0
+huggingface-hub>=0.24.0
+pyyaml>=6.0
